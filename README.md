@@ -5,10 +5,8 @@ You have three minutes to reopen a night market. Guide the electrician past four
 ![Market Lights Layout](MarketLights.jpg)
 
 ## Zybo Z710 SoC Board
-![FPGA Board](
-## Video Demonstration
+![FPGA Board](z710_board.jpg)
 
-PASTE_YOUR_GITHUB_VIDEO_ATTACHMENT_URL_HERE
 
 ## Game Objective
 Restore power to all four stalls before the time is up so the market reopens.
@@ -33,11 +31,25 @@ Restore power to all four stalls before the time is up so the market reopens.
 | BTN0 + BTN1 | Restart the game |
 
 ##How the hardware works
-I built Market Lights in VHDL using Vivado for the Digilent Zybo Z7-10. The FPGA generates a 640 × 480 HDMI picture, including the market, moving characters, repair meters and bitmap text.
+Hardware Implementation
 
-A single switch flip shows how the game logic fits together. The repair circuit detects a low-to-high transition and checks the player’s position and the meter at that instant. A successful repair sets one of four stored bits. That bit brightens the stall and contributes 10 points to the score. Counting the bits prevents a second repair from earning extra points.
+Market Lights is implemented in VHDL using Xilinx Vivado on the Digilent Zybo Z7-10 FPGA. The design integrates several hardware modules that operate concurrently to manage game mechanics and generate real-time HDMI graphics.
 
-A finite state machine tracks Playing, Won and Lost. The four repair bits and the countdown determine the outcome. Both endings stop movement, but only a win opens the gate.
+HDMI and Graphics Rendering: A clock generator, video timing generator, and TMDS encoder produce a 640 × 480 display. Pixel coordinates determine the appearance of game objects, animations, and bitmap text.
 
-#Credits
+Player Movement and Input Synchronization: Two-stage registers synchronize physical button and switch inputs. Coordinate registers support multidirectional movement and enforce screen boundaries.
+
+Collision Detection: Coordinate comparisons detect contact between the electrician and moving carts. Edge detection ensures each collision incurs a single time penalty.
+
+Stall Repair and Scoring: Switch transitions, player coordinates, and repair-meter positions determine successful repairs. Individual status bits track progress and prevent duplicate scoring.
+
+Game State Management: A finite state machine controls the Playing, Won, and Lost states based on repair progress and the countdown timer.
+
+Sequential and Combinational Logic: The design uses two-segment VHDL to separate combinational next-state calculations from clocked register updates.
+
+## Video Demonstration
+
+PASTE_YOUR_GITHUB_VIDEO_ATTACHMENT_URL_HERE
+
+##Credits
 Designed by Chiamaka Onwude for Intermediate Logic Design (ECE 338/595), University of New Mexico. The HDMI output design builds on Furkan Cayci’s vhdl-hdmi-out.
