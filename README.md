@@ -2,7 +2,7 @@
 You have three minutes to reopen a night market. Guide the electrician past four delivery carts and restore power to all four stalls. Each repair takes a well-timed flip of a physical switch on the Zybo Z7-10 FPGA board.
 
 ## Gameplay Preview
-![Market Lights Gameplay]([images/market-lights.jpeg](https://github.com/StephanieddQ1/Market-Lights/blob/main/MarketLights%20sc.jpg))
+![Market Lights Layout](MarketLights sc.jpg)
 
 ## Video Demonstration
 
