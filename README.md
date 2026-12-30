@@ -45,5 +45,9 @@ Market Lights is implemented in VHDL using Xilinx Vivado on the Digilent Zybo Z7
 https://github.com/user-attachments/assets/8a197708-ad11-41d2-a970-e1e404d1ae53
 
 
+
+
+
+
 ##Credits
 Designed by Chiamaka Onwude for Intermediate Logic Design (ECE 338/595), University of New Mexico. The HDMI output design builds on Furkan Cayci’s vhdl-hdmi-out.
