@@ -41,7 +41,7 @@ Market Lights is implemented in VHDL using Xilinx Vivado on the Digilent Zybo Z7
 6. **Sequential and Combinational Logic**: The design uses two-segment VHDL to separate combinational next-state calculations from clocked register updates.
 
 ## Video Demonstration
-![](Market-Lights-Compressed.mp4)
+![Demo](Market-Lights-Compressed.mp4)
 
 ##Credits
 Designed by Chiamaka Onwude for Intermediate Logic Design (ECE 338/595), University of New Mexico. The HDMI output design builds on Furkan Cayci’s vhdl-hdmi-out.
